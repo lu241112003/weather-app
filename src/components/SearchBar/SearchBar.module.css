@@ -1,0 +1,290 @@
+.searchContainer {
+  margin-bottom: 35px;
+  position: relative;
+}
+
+.searchForm {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.inputWrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 18px;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 16px 50px 16px 50px;
+  border: none;
+  border-radius: 16px;
+  font-size: 0.98rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 300;
+  letter-spacing: 0.3px;
+}
+
+.searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 300;
+}
+
+.searchInput:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 
+    0 4px 20px rgba(31, 38, 135, 0.15),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.searchInput:focus + .searchIcon {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.clearButton {
+  position: absolute;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.clearButton:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg);
+}
+
+.searchButton {
+  padding: 16px 20px;
+  border: none;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 55px;
+}
+
+.searchButton svg {
+  transition: transform 0.3s ease;
+}
+
+.searchButton:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 25px rgba(31, 38, 135, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+}
+
+.searchButton:hover svg {
+  transform: translateX(3px);
+}
+
+.searchButton:active {
+  transform: translateY(0);
+}
+
+/* Dicas de pesquisa */
+.searchTips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 15px;
+  animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tipIcon {
+  font-size: 1.2rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.tipText {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+}
+
+/* Sugestões de cidades */
+.suggestions {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+  animation: fadeInUp 0.3s ease;
+  margin-top: 10px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.suggestionsTitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+  font-weight: 400;
+  margin-bottom: 15px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.citiesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.cityButton {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+}
+
+.cityButton:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(31, 38, 135, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.cityIcon {
+  font-size: 1.3rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.cityName {
+  flex: 1;
+  text-align: left;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .searchForm {
+    flex-direction: row;
+  }
+
+  .searchInput {
+    padding: 15px 45px 15px 45px;
+    font-size: 0.92rem;
+  }
+
+  .searchIcon {
+    left: 15px;
+  }
+
+  .clearButton {
+    right: 12px;
+  }
+
+  .searchButton {
+    padding: 15px 18px;
+    min-width: 50px;
+  }
+
+  .searchTips {
+    padding: 10px 14px;
+  }
+
+  .tipText {
+    font-size: 0.8rem;
+  }
+
+  .citiesGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .cityButton {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+
+  .suggestions {
+    padding: 16px;
+  }
+}
