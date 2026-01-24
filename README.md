@@ -24,7 +24,7 @@ Aplicativo web de consulta de clima desenvolvido em React, utilizando a OpenWeat
 
 1. Clone o repositório:
 ```bash
-git clone https://github.com/seu-usuario/weather-app.git
+git clone https://github.com/lu241112003/weather-app.git
 cd weather-app
 ```
 
@@ -39,7 +39,7 @@ npm install
    - Renomeie `.env.example` para `.env`
    - Cole sua API Key no arquivo `.env`:
 ```
-   REACT_APP_WEATHER_API_KEY=sua_chave_aqui
+   REACT_APP_WEATHER_API_KEY=chave_api
 ```
 
 4. Inicie o projeto:
